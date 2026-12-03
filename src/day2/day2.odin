@@ -62,39 +62,35 @@ solution :: proc(instructions: string, allocator: mem.Allocator) -> DayTwo {
 	defer strings.builder_destroy(&sorted_instructions)
 
 	// probably simpler way but uhhhh
-	for i := 0; i < len(instruction_count); i += 1 {
-		if instruction_count[current_color] > 0 {
-			for j := 0; j < instruction_count[current_color]; j += 1 {
-				strings.write_byte(&sorted_instructions, current_color)
-			}
-
-			instruction_count[current_color] = 0
+	if instruction_count[current_color] > 0 {
+		for i := 0; i < instruction_count[current_color]; i += 1 {
+			strings.write_byte(&sorted_instructions, current_color)
 		}
 
-		j := current_color_index - 1
+		instruction_count[current_color] = 0
+	}
 
-		for j != current_color_index {
-			if j < 0 {
-				j = COLOR_LENGTH - 1
-			}
+	i := current_color_index - 1
 
-			target_color := ALL_COLORS[j]
-
-			if instruction_count[target_color] > 0 {
-				for k := 0; k < instruction_count[target_color]; k += 1 {
-					strings.write_byte(&sorted_instructions, target_color)
-				}
-
-				instruction_count[target_color] = 0
-			}
-
-			j -= 1
+	for i != current_color_index {
+		if i < 0 {
+			i = COLOR_LENGTH - 1
 		}
+
+		target_color := ALL_COLORS[i]
+
+		if instruction_count[target_color] > 0 {
+			for j := 0; j < instruction_count[target_color]; j += 1 {
+				strings.write_byte(&sorted_instructions, target_color)
+			}
+
+			instruction_count[target_color] = 0
+		}
+
+		i -= 1
 	}
 
 	sorted_instructions_str := strings.to_string(sorted_instructions)
-
-	log.info("Sorted Instructions: ", sorted_instructions_str)
 
 	return DayTwo {
 		part_one = run_instructions(instructions),
